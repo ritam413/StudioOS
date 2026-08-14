@@ -9,6 +9,7 @@ import { StudioCanvas } from '@/components/StudioCanvas';
 import { AgentRunRecord } from '@/components/AgentCard';
 import { TheBoardInspector } from '@/components/TheBoardInspector';
 import { AlternativeComparisonModal } from '@/components/AlternativeComparisonModal';
+import { SinglePromptComparisonModal } from '@/components/SinglePromptComparisonModal';
 
 export default function Home() {
   const [activeEventId, setActiveEventId] = useState<string | null>(null);
@@ -21,6 +22,7 @@ export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isActionLoading, setIsActionLoading] = useState<boolean>(false);
   const [alternativeModalOpen, setAlternativeModalOpen] = useState<boolean>(false);
+  const [singlePromptModalOpen, setSinglePromptModalOpen] = useState<boolean>(false);
   const [selectedDecisionId, setSelectedDecisionId] = useState<string>('');
   const [flashActive, setFlashActive] = useState<boolean>(false);
   const [activeEventData, setActiveEventData] = useState<any | null>(null);
@@ -174,6 +176,10 @@ export default function Home() {
                 setSelectedDecisionId(decId);
                 setAlternativeModalOpen(true);
               }}
+              onOpenSinglePromptModal={(decId) => {
+                setSelectedDecisionId(decId);
+                setSinglePromptModalOpen(true);
+              }}
               isSubmitting={isSubmitting}
               isActionLoading={isActionLoading}
               onTriggerDispatch={handleTriggerDispatchSequence}
@@ -187,6 +193,13 @@ export default function Home() {
         decisionId={selectedDecisionId}
         isOpen={alternativeModalOpen}
         onClose={() => setAlternativeModalOpen(false)}
+      />
+
+      {/* Single-Prompt Baseline Benchmark Modal */}
+      <SinglePromptComparisonModal
+        decisionId={selectedDecisionId}
+        isOpen={singlePromptModalOpen}
+        onClose={() => setSinglePromptModalOpen(false)}
       />
     </div>
   );

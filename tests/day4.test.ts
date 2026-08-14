@@ -25,7 +25,7 @@ describe('Day 4: Risk Agent, Verification, Decision Engine & Approval Suite', ()
     nextCallDate.setHours(7, 0, 0, 0); // 7:00 AM call tomorrow (11.5h rest)
 
     const result = await runRiskAgent({
-      event_id: 'test-risk-event-1',
+      event_id: '00000000-0000-0000-0000-000000000001',
       director_output: {
         classification: 'equipment_failure',
         severity: 'medium',

@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, CheckCircle2, XCircle, Scale, ArrowRight, CloudRain, Zap, ShieldAlert, UserX, Send } from 'lucide-react';
+import { FileText, CheckCircle2, XCircle, Scale, ArrowRight, CloudRain, Zap, ShieldAlert, UserX, Send, Cpu } from 'lucide-react';
 
 interface DecisionRecord {
   id: string;
@@ -29,6 +29,7 @@ interface TheBoardInspectorProps {
   }) => Promise<void>;
   onApprove: (decisionId: string, action: 'approve' | 'reject', feedback?: string) => Promise<void>;
   onOpenAlternativeModal: (decisionId: string) => void;
+  onOpenSinglePromptModal?: (decisionId: string) => void;
   isSubmitting: boolean;
   isActionLoading: boolean;
   onTriggerDispatch?: () => void;
@@ -40,6 +41,7 @@ export function TheBoardInspector({
   onSubmitEvent,
   onApprove,
   onOpenAlternativeModal,
+  onOpenSinglePromptModal,
   isSubmitting,
   isActionLoading,
   onTriggerDispatch,
@@ -382,6 +384,15 @@ export function TheBoardInspector({
             >
               <Scale className="w-4 h-4 text-[#c08a3e]" />
               COMPARE ALTERNATIVE OPTION SHEET
+            </button>
+
+            <button
+              type="button"
+              onClick={() => decision && onOpenSinglePromptModal && onOpenSinglePromptModal(decision.id)}
+              className="w-full py-2 rounded text-xs font-mono font-bold bg-[#d4a359] text-[#1f1d1a] uppercase tracking-wider flex items-center justify-center gap-2 shadow hover:bg-[#c08a3e] transition-colors cursor-pointer"
+            >
+              <Cpu className="w-4 h-4 text-[#1f1d1a]" />
+              BENCHMARK VS NAIVE SINGLE LLM
             </button>
           </div>
         )}

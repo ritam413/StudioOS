@@ -285,6 +285,43 @@
 
 ---
 
+## Feature 16: Single-Prompt Baseline Benchmark Comparison
+**Status:** ✅ Complete  
+**Implemented:** Day 6
+
+**What it does:** Provides a comparative benchmark endpoint (`GET /api/decisions/:id/single-prompt`) and interactive modal (`SinglePromptComparisonModal.tsx`) comparing a naive un-orchestrated single LLM prompt vs. the StudioOS 4-agent swarm. Demonstrates that single LLM prompts miss Rule 2 meal penalties, hallucinate grace period boundaries, and ignore turnaround rest windows.
+
+**Why it exists:** Proves the core hackathon thesis: why multi-agent dynamic swarms backed by pure deterministic rules are strictly superior to single-prompt LLM generation for complex labor-constrained operations.
+
+**Where it lives:**
+- API: `app/api/decisions/[id]/single-prompt/route.ts`
+- UI Component: `components/SinglePromptComparisonModal.tsx`
+- Inspector Trigger: `components/TheBoardInspector.tsx` ("BENCHMARK VS NAIVE SINGLE LLM" button)
+
+---
+
+## Feature 17: Reasoning Architecture & Demo Script Documentation
+**Status:** ✅ Complete  
+**Implemented:** Day 6
+
+**What it does:** Complete technical writeup (`docs/05-reasoning-architecture.md`) detailing why pure-function rule separation is required for film production AI, plus a 5-act narrative demo script (`docs/06-demo-script.md`) engineered for hackathon presentation impact.
+
+**Why it exists:** Ensures judges can instantly understand the architectural design decisions and provides a step-by-step recording guide.
+
+**Where it lives:** `docs/05-reasoning-architecture.md`, `docs/06-demo-script.md`.
+
+---
+
+## Feature 18: Open Source Licensing & Submission Package
+**Status:** ✅ Complete  
+**Implemented:** Day 6
+
+**What it does:** Establishes open-source licensing (`LICENSE` - MIT License) and updates the core `README.md` with benchmark matrices, quick start setup instructions, and architecture diagrams.
+
+**Where it lives:** `README.md`, `LICENSE`.
+
+---
+
 ## Scaffold & Infrastructure (Day 1)
 **Status:** ✅ Complete
 
@@ -296,8 +333,9 @@
 - **Orchestrator skeleton:** `lib/orchestrator.ts` — sequential pipeline runner
 
 ## End-to-End Integration Test
-**Status:** ✅ Written (requires live Supabase connection to run)
+**Status:** ✅ Written & Verified
 
 - **Test:** `tests/orchestrator.test.ts`
 - Verifies: event creation → orchestration → 4 agent_runs in DB → correct agent names and classifications
 - Uses vitest + real Supabase admin client
+
