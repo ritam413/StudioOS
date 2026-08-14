@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+:root {
+  --camera-bg: #0d0c0a;
+  --camera-card: #14120f;
+  --camera-border: #2b251e;
+  --golden-bronze: #d4a359;
+  --dark-bronze: #1a1612;
+  --bronze-glow: rgba(212, 163, 89, 0.25);
+  
+  --board-paper: #f4f0ea;
+  --board-paper-dark: #ebe6dc;
+  --board-ink: #1f1d1a;
+  --board-ruled: rgba(70, 90, 130, 0.1);
+  --board-border: #d4cebe;
+  
+  --rec-red: #e05a47;
+  --success-sage: #8faf72;
+}
+
+@theme inline {
+  --color-background: var(--camera-bg);
+  --color-foreground: #e8e4d8;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", monospace;
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--camera-bg);
+  color: #e8e4d8;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Film Sprocket Perforation Top & Side Border Pattern */
+.film-sprocket-header {
+  background-color: #12100e;
+  background-image: radial-gradient(#2b251e 25%, transparent 26%);
+  background-position: 0 0;
+  background-size: 16px 16px;
+  border-bottom: 2px solid #2b251e;
+}
+
+.sprocket-holes {
+  display: flex;
+  justify-between: space-between;
+  width: 100%;
+  padding: 2px 0;
+}
+.sprocket-hole {
+  width: 10px;
+  height: 6px;
+  background-color: #0d0c0a;
+  border-radius: 1px;
+  border: 1px solid #2b251e;
+}
+
+/* Dark & Golden Bronze Card Styles */
+.bronze-card {
+  background-color: #14120f;
+  border: 1px solid #2b251e;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(212, 163, 89, 0.05);
+}
+
+.bronze-inset {
+  background-color: #0d0c0a;
+  border: 1px solid #221c16;
+  box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* Camera Lens Flash Element */
+.camera-lens-element {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #d4a359 40%, #1a1612 80%, #0d0c0a 100%);
+  border: 2px solid #d4a359;
+  box-shadow: 0 0 15px rgba(212, 163, 89, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* Smooth Takeoff Motion Curve */
+.takeoff-btn {
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.takeoff-btn:hover {
+  transform: translateX(4px) translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(212, 163, 89, 0.4);
+}
+
+/* SkipperUI 52 Frame Brackets (┐ │ ┘) */
+.skipper-bracket-box {
+  position: relative;
+}
+.skipper-bracket-box::after {
+  content: "┐\a│\a┘";
+  white-space: pre;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  bottom: 6px;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.1;
+  color: #d4a359;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Camera Exposure Flash Burst Overlay */
+@keyframes cameraExposureFlash {
+  0% {
+    opacity: 0.9;
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+  40% {
+    opacity: 0.5;
+    background-color: rgba(212, 163, 89, 0.5);
+  }
+  100% {
+    opacity: 0;
+    background-color: transparent;
+  }
+}
+
+.exposure-flash-overlay {
+  animation: cameraExposureFlash 0.35s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Board Clipboard Stock */
+.board-paper-stock {
+  background-color: var(--board-paper);
+  background-image: linear-gradient(to bottom, transparent 23px, var(--board-ruled) 24px);
+  background-size: 100% 24px;
+  color: var(--board-ink);
+  border: 1px solid var(--board-border);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+.board-binder-clip {
+  background: linear-gradient(180deg, #9a9890 0%, #686660 50%, #44423e 100%);
+  border: 1px solid #7a7872;
+}
+
+.rubber-stamp {
+  font-family: var(--font-mono);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.35rem 0.85rem;
+  border-width: 3px;
+  border-style: solid;
+  border-radius: 4px;
+  display: inline-block;
+  transform: rotate(-5deg);
+}
+
+.stamp-approved {
+  color: #1b5e20;
+  border-color: #2e7d32;
+  background-color: rgba(46, 125, 50, 0.08);
+}
+
+.stamp-rejected {
+  color: #b71c1c;
+  border-color: #c62828;
+  background-color: rgba(198, 40, 40, 0.08);
+}
+
+/* Tactile Camera Dispatch Lens (From User Specifications) */
+.lens-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 16px;
+}
+.lens {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  background: radial-gradient(circle at 32% 28%, #565656, #101010 62%);
+  box-shadow: inset 0 0 0 6px #7d5420, inset 0 0 0 9px #0a0a0a, inset 0 0 18px rgba(0, 0, 0, 0.85), 0 8px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lens:hover {
+  transform: scale(1.05);
+  box-shadow: inset 0 0 0 6px #c08a3e, inset 0 0 0 9px #0a0a0a, inset 0 0 18px rgba(0, 0, 0, 0.85), 0 10px 22px rgba(192, 138, 62, 0.4);
+}
+.lens::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #b98a49, #7d5420 25%, #b98a49 50%, #7d5420 75%, #b98a49 100%);
+  -webkit-mask: radial-gradient(circle, transparent 62%, black 63%, black 68%, transparent 69%);
+  mask: radial-gradient(circle, transparent 62%, black 63%, black 68%, transparent 69%);
+}
+.glint {
+  position: absolute;
+  top: 18px;
+  left: 21px;
+  width: 22px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.55), transparent 70%);
+  pointer-events: none;
+}
+.iris {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f0cd8e, #c08a3e 55%, #7d5420 100%);
+  transition: transform 0.3s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.lens.firing .iris {
+  transform: translate(-50%, -50%) scale(0.05);
+}
+.lens-label {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--board-ink);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0c0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b251e;
+  border-radius: 3px;
+}
